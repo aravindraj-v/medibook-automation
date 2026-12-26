@@ -1,0 +1,28 @@
+{
+  "comment": "The framework core: what FRAMEWORK_HASH covers. A pattern is a file, or a folder ending in /** (everything below it). Both implementations (scripts/framework-hash.ts and backend/packages/shared/framework_hash.py) read this file. Line endings are normalised to LF before hashing. package.json counts only its dependencies, devDependencies, engines and type (its scripts may differ in the automation repository).",
+  "include": [
+    "src/core/**",
+    "src/fixtures/**",
+    "src/utils/**",
+    "src/api/ApiService.ts",
+    "src/api/ApiBuilder.ts",
+    "src/api/ApiConstants.ts",
+    "src/api/types.ts",
+    "src/api/services/**",
+    "src/constants/enums.ts",
+    "src/constants/routes.ts",
+    "src/constants/timeouts.ts",
+    "src/constants/users.ts",
+    "scripts/**",
+    "eslint.config.mjs",
+    "tsconfig.json",
+    "playwright.config.ts",
+    "package-lock.json",
+    "locators.json"
+  ],
+  "exclude": [
+    "src/fixtures/pages.generated.ts"
+  ],
+  "packageJson": "package.json",
+  "packageJsonKeys": ["dependencies", "devDependencies", "engines", "type"]
+}

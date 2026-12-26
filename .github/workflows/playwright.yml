@@ -1,0 +1,172 @@
+# Runs the approved MediBook specs in this repository against the shared MediBook server.
+#
+# THIS REPOSITORY IS PUBLIC. So:
+#   - the workflow has no secret of its own in the file; every value is a repository secret, used by name;
+#   - the log never shows the MediBook address (the first step masks it, the runner prints "host: masked");
+#   - nothing from a browser is uploaded: no traces, screenshots or HTML reports (trace is off in CI);
+#   - the only thing sent out is the small scrubbed result summary to QuorumQA (npm run ci-report);
+#   - there is no schedule and no pull_request_target; a pull request from a fork runs without secrets
+#     and ends green with "skipped".
+#
+# Actions used (both GitHub's own, pinned to a major tag; the owner may swap in full commit SHAs):
+#   actions/checkout@v4, actions/setup-node@v4. No third-party action is used.
+name: Playwright (MediBook)
+
+on:
+  pull_request:
+    paths:
+      - "specs/**"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+    inputs:
+      grep:
+        description: "Only run tests whose title contains this text (letters, digits, spaces and _ . : -)"
+        required: false
+        default: ""
+      spec:
+        description: "Spec file or folder to run"
+        required: false
+        default: "specs"
+
+permissions:
+  contents: read
+
+# One run at a time: the MediBook server holds one database and one clock.
+concurrency:
+  group: medibook-shared-server
+  cancel-in-progress: false
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Mask the MediBook and QuorumQA addresses
+        id: guard
+        env:
+          MEDIBOOK_BASE_URL: ${{ secrets.MEDIBOOK_BASE_URL }}
+          MEDIBOOK_API_URL: ${{ secrets.MEDIBOOK_API_URL }}
+          QUORUMQA_API_URL: ${{ secrets.QUORUMQA_API_URL }}
+          MEDIBOOK_USERNAME: ${{ secrets.MEDIBOOK_USERNAME }}
+          MEDIBOOK_PASSWORD: ${{ secrets.MEDIBOOK_PASSWORD }}
+          QUORUMQA_API_KEY: ${{ secrets.QUORUMQA_API_KEY }}
+        run: |
+          set -eu
+          if [ -z "${MEDIBOOK_BASE_URL}" ]; then
+            echo "skipped: secrets are not available to forks"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mask() {
+            if [ -n "$1" ]; then echo "::add-mask::$1"; fi
+          }
+          for value in "${MEDIBOOK_BASE_URL}" "${MEDIBOOK_API_URL}" "${QUORUMQA_API_URL}"; do
+            [ -n "$value" ] || continue
+            mask "$value"
+            mask "${value%/}"
+            noscheme="${value#*://}"
+            mask "$noscheme"
+            mask "${noscheme%/}"
+            hostport="${noscheme%%/*}"
+            mask "$hostport"
+            mask "${hostport%%:*}"
+          done
+          mask "${MEDIBOOK_USERNAME}"
+          mask "${MEDIBOOK_PASSWORD}"
+          mask "${QUORUMQA_API_KEY}"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the repository
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (version from .nvmrc)
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
+        run: npm ci
+
+      - name: Install the Playwright browser
+        if: steps.guard.outputs.skip != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Framework hash check
+        if: steps.guard.outputs.skip != 'true'
+        run: npm run framework-hash:check
+
+      - name: Typecheck
+        if: steps.guard.outputs.skip != 'true'
+        run: npm run typecheck
+
+      - name: Lint
+        if: steps.guard.outputs.skip != 'true'
+        run: npm run lint
+
+      - name: Page registry and locators
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          npm run pages:gen
+          npm run pages:check
+          npm run locators:check
+
+      - name: Wait for MediBook to be ready (up to 3 minutes)
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          MEDIBOOK_BASE_URL: ${{ secrets.MEDIBOOK_BASE_URL }}
+          MEDIBOOK_API_URL: ${{ secrets.MEDIBOOK_API_URL }}
+        run: |
+          set -u
+          api="${MEDIBOOK_API_URL:-${MEDIBOOK_BASE_URL%/}/api}"
+          for attempt in $(seq 1 18); do
+            if curl --silent --fail --max-time 10 --output /dev/null "${api%/}/health"; then
+              echo "MediBook is ready (attempt ${attempt})."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "MediBook did not become ready within 3 minutes."
+          exit 1
+
+      - name: Run the specs (one worker, no retries)
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          MEDIBOOK_BASE_URL: ${{ secrets.MEDIBOOK_BASE_URL }}
+          MEDIBOOK_API_URL: ${{ secrets.MEDIBOOK_API_URL }}
+          MEDIBOOK_USERNAME: ${{ secrets.MEDIBOOK_USERNAME }}
+          # The runner reads one password variable per user; the single secret fills both.
+          MEDIBOOK_PASSWORD_FRONTDESK1: ${{ secrets.MEDIBOOK_PASSWORD }}
+          MEDIBOOK_PASSWORD_FRONTDESK2: ${{ secrets.MEDIBOOK_PASSWORD }}
+          MEDIBOOK_ALLOWED_HOST: ${{ vars.MEDIBOOK_ALLOWED_HOST }}
+          INPUT_SPEC: ${{ inputs.spec }}
+          INPUT_GREP: ${{ inputs.grep }}
+        run: |
+          set -eu
+          if [ -n "${INPUT_GREP:-}" ]; then
+            npm run run-spec -- "${INPUT_SPEC:-specs}" "--grep=${INPUT_GREP}"
+          else
+            npm run run-spec -- "${INPUT_SPEC:-specs}"
+          fi
+
+      - name: Report the result to QuorumQA
+        if: always() && steps.guard.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          QUORUMQA_API_URL: ${{ secrets.QUORUMQA_API_URL }}
+          QUORUMQA_API_KEY: ${{ secrets.QUORUMQA_API_KEY }}
+          # only so the report can scrub them from any error line
+          MEDIBOOK_BASE_URL: ${{ secrets.MEDIBOOK_BASE_URL }}
+          MEDIBOOK_API_URL: ${{ secrets.MEDIBOOK_API_URL }}
+          MEDIBOOK_PASSWORD_FRONTDESK1: ${{ secrets.MEDIBOOK_PASSWORD }}
+          MEDIBOOK_PASSWORD_FRONTDESK2: ${{ secrets.MEDIBOOK_PASSWORD }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npm run ci-report

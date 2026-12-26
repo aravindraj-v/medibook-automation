@@ -1,0 +1,1461 @@
+{
+  "generated_from": "backend/seed/medibook/screen-specs.md",
+  "screens": [
+    {
+      "screen": "SCR-00",
+      "name": "Shared components",
+      "locators": [
+        {
+          "testid": "nav-home",
+          "meaning": "Logo and name",
+          "source": "table"
+        },
+        {
+          "testid": "nav-appointments",
+          "meaning": "Appointments tab",
+          "source": "table"
+        },
+        {
+          "testid": "nav-patients",
+          "meaning": "Patients tab",
+          "source": "table"
+        },
+        {
+          "testid": "nav-doctors",
+          "meaning": "Doctors tab",
+          "source": "table"
+        },
+        {
+          "testid": "header-username",
+          "meaning": "User name",
+          "source": "table"
+        },
+        {
+          "testid": "btn-logout",
+          "meaning": "Log out",
+          "source": "table"
+        },
+        {
+          "testid": "toast-success",
+          "meaning": "Success toast",
+          "source": "table"
+        },
+        {
+          "testid": "toast-error",
+          "meaning": "Error toast",
+          "source": "table"
+        },
+        {
+          "testid": "toast-warning",
+          "meaning": "Warning toast",
+          "source": "table"
+        },
+        {
+          "testid": "toast-info",
+          "meaning": "Info toast",
+          "source": "table"
+        },
+        {
+          "testid": "flag-needs-update",
+          "meaning": "Shown when: SCHEDULED",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-01",
+      "name": "Login",
+      "locators": [
+        {
+          "testid": "page-login",
+          "meaning": "Page root of Login",
+          "source": "text"
+        },
+        {
+          "testid": "login-form",
+          "meaning": "Login form",
+          "source": "table"
+        },
+        {
+          "testid": "input-username",
+          "meaning": "Username",
+          "source": "table"
+        },
+        {
+          "testid": "input-password",
+          "meaning": "Password",
+          "source": "table"
+        },
+        {
+          "testid": "btn-toggle-password",
+          "meaning": "Show/hide password",
+          "source": "table"
+        },
+        {
+          "testid": "btn-login",
+          "meaning": "Log in",
+          "source": "table"
+        },
+        {
+          "testid": "login-success",
+          "meaning": "Success panel",
+          "source": "table"
+        },
+        {
+          "testid": "link-continue",
+          "meaning": "Go to Appointments",
+          "source": "table"
+        },
+        {
+          "testid": "error-username",
+          "meaning": "Submit with username empty",
+          "source": "table"
+        },
+        {
+          "testid": "error-password",
+          "meaning": "Submit with password empty",
+          "source": "table"
+        },
+        {
+          "testid": "login-error",
+          "meaning": "Wrong username or password",
+          "source": "table"
+        },
+        {
+          "testid": "login-locked",
+          "meaning": "5th consecutive failure, or any attempt while locked",
+          "source": "table"
+        },
+        {
+          "testid": "login-session-expired",
+          "meaning": "Redirected after the session expired",
+          "source": "table"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-02",
+      "name": "Appointments list",
+      "locators": [
+        {
+          "testid": "page-appointments",
+          "meaning": "Page root of Appointments list",
+          "source": "text"
+        },
+        {
+          "testid": "appointments-heading-date",
+          "meaning": "Date heading",
+          "source": "table"
+        },
+        {
+          "testid": "btn-create-appointment",
+          "meaning": "Create Appointment",
+          "source": "table"
+        },
+        {
+          "testid": "btn-prev-day",
+          "meaning": "Previous day",
+          "source": "table"
+        },
+        {
+          "testid": "btn-date-picker",
+          "meaning": "Date picker",
+          "source": "table"
+        },
+        {
+          "testid": "calendar-popover",
+          "meaning": "Month calendar",
+          "source": "table"
+        },
+        {
+          "testid": "cal-prev-month",
+          "meaning": "› month buttons",
+          "source": "text"
+        },
+        {
+          "testid": "cal-next-month",
+          "meaning": "› month buttons (",
+          "source": "text"
+        },
+        {
+          "testid": "cal-day-<n>",
+          "meaning": "on the selected month. Each day",
+          "source": "text"
+        },
+        {
+          "testid": "btn-next-day",
+          "meaning": "Next day",
+          "source": "table"
+        },
+        {
+          "testid": "btn-today",
+          "meaning": "Today",
+          "source": "table"
+        },
+        {
+          "testid": "filter-doctor",
+          "meaning": "Doctor filter",
+          "source": "table"
+        },
+        {
+          "testid": "filter-status",
+          "meaning": "Status filter",
+          "source": "table"
+        },
+        {
+          "testid": "appointments-count",
+          "meaning": "Count",
+          "source": "table"
+        },
+        {
+          "testid": "appointments-table",
+          "meaning": "Table",
+          "source": "table"
+        },
+        {
+          "testid": "appt-row-<id>",
+          "meaning": "Row",
+          "source": "table"
+        },
+        {
+          "testid": "link-patient",
+          "meaning": "Patient cell",
+          "source": "table"
+        },
+        {
+          "testid": "appt-status",
+          "meaning": "Status cell",
+          "source": "table"
+        },
+        {
+          "testid": "flag-needs-update",
+          "meaning": "Plus",
+          "source": "text"
+        },
+        {
+          "testid": "btn-row-actions",
+          "meaning": "Row actions",
+          "source": "table"
+        },
+        {
+          "testid": "row-actions-menu",
+          "meaning": "Actions menu",
+          "source": "table"
+        },
+        {
+          "testid": "appointments-empty",
+          "meaning": "Empty state",
+          "source": "table"
+        },
+        {
+          "testid": "btn-create-appointment-empty",
+          "meaning": "YYYY> + hint + Create Appointment",
+          "source": "text"
+        },
+        {
+          "testid": "appointments-loading",
+          "meaning": "Loading, load failed",
+          "source": "table"
+        },
+        {
+          "testid": "appointments-error",
+          "meaning": "Loading, load failed",
+          "source": "table"
+        },
+        {
+          "testid": "btn-retry",
+          "meaning": "Loading, load failed",
+          "source": "table"
+        },
+        {
+          "testid": "action-reschedule",
+          "meaning": "Reschedule",
+          "source": "table"
+        },
+        {
+          "testid": "action-cancel",
+          "meaning": "Cancel appointment",
+          "source": "table"
+        },
+        {
+          "testid": "action-history",
+          "meaning": "History",
+          "source": "table"
+        },
+        {
+          "testid": "action-complete",
+          "meaning": "Complete",
+          "source": "table"
+        },
+        {
+          "testid": "action-close",
+          "meaning": "Close as not completed",
+          "source": "table"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-03",
+      "name": "Create appointment dialog",
+      "locators": [
+        {
+          "testid": "dialog-create",
+          "meaning": "Dialog root of Create appointment dialog",
+          "source": "text"
+        },
+        {
+          "testid": "step-1",
+          "meaning": "Patient",
+          "source": "text"
+        },
+        {
+          "testid": "step-2",
+          "meaning": "Doctor",
+          "source": "text"
+        },
+        {
+          "testid": "step-3",
+          "meaning": "Date & time",
+          "source": "text"
+        },
+        {
+          "testid": "input-patient-search",
+          "meaning": "Patient search",
+          "source": "table"
+        },
+        {
+          "testid": "patient-results",
+          "meaning": "Results",
+          "source": "table"
+        },
+        {
+          "testid": "patients-searching",
+          "meaning": "the Searching… text",
+          "source": "text"
+        },
+        {
+          "testid": "patient-option",
+          "meaning": "Result",
+          "source": "table"
+        },
+        {
+          "testid": "patient-no-results",
+          "meaning": "No match",
+          "source": "table"
+        },
+        {
+          "testid": "link-create-patient",
+          "meaning": "No match",
+          "source": "table"
+        },
+        {
+          "testid": "patients-search-error",
+          "meaning": "Couldn’t search the patients. Try again.",
+          "source": "text"
+        },
+        {
+          "testid": "selected-patient",
+          "meaning": "Selected patient",
+          "source": "table"
+        },
+        {
+          "testid": "btn-change-patient",
+          "meaning": "Selected patient",
+          "source": "table"
+        },
+        {
+          "testid": "selected-patient-chip",
+          "meaning": "phone . Test id",
+          "source": "text"
+        },
+        {
+          "testid": "btn-change-patient-chip",
+          "meaning": "Test id . Its Change button",
+          "source": "text"
+        },
+        {
+          "testid": "input-doctor-search",
+          "meaning": "Doctor search",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-results",
+          "meaning": "Doctor results",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-option",
+          "meaning": "Doctor card",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-no-results",
+          "meaning": "No match",
+          "source": "table"
+        },
+        {
+          "testid": "doctors-loading",
+          "meaning": "Loading doctors…",
+          "source": "text"
+        },
+        {
+          "testid": "doctors-error",
+          "meaning": "Couldn’t load the doctors. Try again",
+          "source": "text"
+        },
+        {
+          "testid": "date-strip-month",
+          "meaning": "Month and year",
+          "source": "table"
+        },
+        {
+          "testid": "date-strip-prev",
+          "meaning": "Earlier week, Later week",
+          "source": "table"
+        },
+        {
+          "testid": "date-strip-next",
+          "meaning": "Earlier week, Later week",
+          "source": "table"
+        },
+        {
+          "testid": "slots-closed",
+          "meaning": "Clinic closed",
+          "source": "text"
+        },
+        {
+          "testid": "input-visit-reason",
+          "meaning": "Visit reason",
+          "source": "table"
+        },
+        {
+          "testid": "error-slot",
+          "meaning": "Slot error",
+          "source": "table"
+        },
+        {
+          "testid": "slots-loading",
+          "meaning": "Loading slots…",
+          "source": "text"
+        },
+        {
+          "testid": "slots-error",
+          "meaning": "load the slots. + Try again",
+          "source": "text"
+        },
+        {
+          "testid": "btn-retry-slots",
+          "meaning": "the slots. + Try again (",
+          "source": "text"
+        },
+        {
+          "testid": "btn-back",
+          "meaning": "Back",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-secondary",
+          "meaning": "Cancel",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-primary",
+          "meaning": "the primary button",
+          "source": "text"
+        },
+        {
+          "testid": "confirm-discard",
+          "meaning": "anything entered shows Discard this appointment?",
+          "source": "text"
+        },
+        {
+          "testid": "btn-keep-editing",
+          "meaning": "Keep editing",
+          "source": "text"
+        },
+        {
+          "testid": "btn-discard",
+          "meaning": "Discard",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-04",
+      "name": "Reschedule dialog",
+      "locators": [
+        {
+          "testid": "dialog-resched",
+          "meaning": "Dialog root of Reschedule dialog",
+          "source": "text"
+        },
+        {
+          "testid": "dialog-appointment-summary",
+          "meaning": "720 px wide. A read-only summary",
+          "source": "text"
+        },
+        {
+          "testid": "date-strip-month",
+          "meaning": "year above it",
+          "source": "text"
+        },
+        {
+          "testid": "input-visit-reason",
+          "meaning": "test id",
+          "source": "text"
+        },
+        {
+          "testid": "error-visit-reason",
+          "meaning": "error",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-secondary",
+          "meaning": "Cancel",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-primary",
+          "meaning": "Reschedule",
+          "source": "text"
+        },
+        {
+          "testid": "confirm-discard",
+          "meaning": "reason was entered shows Discard changes?",
+          "source": "text"
+        },
+        {
+          "testid": "btn-keep-editing",
+          "meaning": "was entered shows Discard changes? (",
+          "source": "text"
+        },
+        {
+          "testid": "btn-discard",
+          "meaning": "was entered shows Discard changes? (",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-05",
+      "name": "Cancel dialog",
+      "locators": [
+        {
+          "testid": "dialog-cancel",
+          "meaning": "Dialog root of Cancel dialog",
+          "source": "text"
+        },
+        {
+          "testid": "reason-patient_req",
+          "meaning": "Patient requested cancellation",
+          "source": "table"
+        },
+        {
+          "testid": "reason-doctor_req",
+          "meaning": "Doctor requested cancellation",
+          "source": "table"
+        },
+        {
+          "testid": "reason-duplicate",
+          "meaning": "Duplicate booking",
+          "source": "table"
+        },
+        {
+          "testid": "reason-other",
+          "meaning": "Other",
+          "source": "table"
+        },
+        {
+          "testid": "input-note",
+          "meaning": "Note",
+          "source": "table"
+        },
+        {
+          "testid": "btn-dialog-secondary",
+          "meaning": "Keep appointment",
+          "source": "table"
+        },
+        {
+          "testid": "btn-dialog-primary",
+          "meaning": "Cancel appointment",
+          "source": "table"
+        },
+        {
+          "testid": "error-reason",
+          "meaning": "Shown when: No reason",
+          "source": "text"
+        },
+        {
+          "testid": "error-note",
+          "meaning": "Shown when: Other without a note (empty or only spaces)",
+          "source": "text"
+        },
+        {
+          "testid": "reasons-loading",
+          "meaning": "load the dialog shows Loading reasons…",
+          "source": "text"
+        },
+        {
+          "testid": "reasons-error",
+          "meaning": "try again.",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-06",
+      "name": "Complete dialog",
+      "locators": [
+        {
+          "testid": "dialog-complete",
+          "meaning": "Dialog root of Complete dialog",
+          "source": "text"
+        },
+        {
+          "testid": "input-note",
+          "meaning": "plus a required Completion note textarea",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-secondary",
+          "meaning": "Cancel",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-primary",
+          "meaning": "Mark completed",
+          "source": "text"
+        },
+        {
+          "testid": "error-note",
+          "meaning": "Shown when: Empty or spaces-only note",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-07",
+      "name": "Close as not completed dialog",
+      "locators": [
+        {
+          "testid": "dialog-close",
+          "meaning": "Dialog root of Close as not completed dialog",
+          "source": "text"
+        },
+        {
+          "testid": "reason-no_show",
+          "meaning": "Patient no-show",
+          "source": "text"
+        },
+        {
+          "testid": "reason-doctor_na",
+          "meaning": "Doctor not available",
+          "source": "text"
+        },
+        {
+          "testid": "reason-patient_req",
+          "meaning": "Patient requested cancellation",
+          "source": "text"
+        },
+        {
+          "testid": "reason-doctor_req",
+          "meaning": "Doctor requested cancellation",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-secondary",
+          "meaning": "Cancel",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-primary",
+          "meaning": "an amber Close appointment",
+          "source": "text"
+        },
+        {
+          "testid": "error-reason",
+          "meaning": "Shown when: No reason",
+          "source": "text"
+        },
+        {
+          "testid": "error-note",
+          "meaning": "Shown when: Note over 500 characters",
+          "source": "text"
+        },
+        {
+          "testid": "reasons-loading",
+          "meaning": "load the dialog shows Loading reasons…",
+          "source": "text"
+        },
+        {
+          "testid": "reasons-error",
+          "meaning": "try again.",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-08",
+      "name": "Appointment history",
+      "locators": [
+        {
+          "testid": "dialog-history",
+          "meaning": "Dialog root of Appointment history",
+          "source": "text"
+        },
+        {
+          "testid": "history-timeline",
+          "meaning": "see SCR-00. A vertical timeline",
+          "source": "text"
+        },
+        {
+          "testid": "history-event",
+          "meaning": "newest event first. Each event",
+          "source": "text"
+        },
+        {
+          "testid": "btn-history-close",
+          "meaning": "only Close",
+          "source": "text"
+        },
+        {
+          "testid": "btn-dialog-close",
+          "meaning": "plus the ×",
+          "source": "text"
+        },
+        {
+          "testid": "history-loading",
+          "meaning": "Loading history…",
+          "source": "text"
+        },
+        {
+          "testid": "history-error",
+          "meaning": "Try again",
+          "source": "text"
+        },
+        {
+          "testid": "btn-retry-history",
+          "meaning": "Try again (",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-09",
+      "name": "Patients list",
+      "locators": [
+        {
+          "testid": "page-patients",
+          "meaning": "Page root of Patients list",
+          "source": "text"
+        },
+        {
+          "testid": "btn-create-patient",
+          "meaning": "Create Patient",
+          "source": "table"
+        },
+        {
+          "testid": "input-patient-search",
+          "meaning": "Search",
+          "source": "table"
+        },
+        {
+          "testid": "btn-clear-search",
+          "meaning": "Clear search",
+          "source": "table"
+        },
+        {
+          "testid": "patients-count",
+          "meaning": "Count",
+          "source": "table"
+        },
+        {
+          "testid": "patients-table",
+          "meaning": "Table",
+          "source": "table"
+        },
+        {
+          "testid": "sort-last-name",
+          "meaning": "Last name header",
+          "source": "table"
+        },
+        {
+          "testid": "patient-row-<id>",
+          "meaning": "Row",
+          "source": "table"
+        },
+        {
+          "testid": "link-patient-profile",
+          "meaning": "First name cell",
+          "source": "table"
+        },
+        {
+          "testid": "btn-edit-patient",
+          "meaning": "Edit",
+          "source": "table"
+        },
+        {
+          "testid": "btn-delete-patient",
+          "meaning": "Delete",
+          "source": "table"
+        },
+        {
+          "testid": "pagination-range",
+          "meaning": "Range",
+          "source": "table"
+        },
+        {
+          "testid": "btn-prev-page",
+          "meaning": "Previous / Next",
+          "source": "table"
+        },
+        {
+          "testid": "btn-next-page",
+          "meaning": "Previous / Next",
+          "source": "table"
+        },
+        {
+          "testid": "patients-empty",
+          "meaning": "Empty search",
+          "source": "table"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-10",
+      "name": "Create / Edit patient dialog",
+      "locators": [
+        {
+          "testid": "dialog-create-patient",
+          "meaning": "Dialog root of Create / Edit patient dialog",
+          "source": "text"
+        },
+        {
+          "testid": "dialog-edit-patient",
+          "meaning": "dialog testid or",
+          "source": "text"
+        },
+        {
+          "testid": "input-first-name",
+          "meaning": "First name",
+          "source": "table"
+        },
+        {
+          "testid": "input-last-name",
+          "meaning": "Last name",
+          "source": "table"
+        },
+        {
+          "testid": "input-age",
+          "meaning": "Age",
+          "source": "table"
+        },
+        {
+          "testid": "select-sex",
+          "meaning": "Sex",
+          "source": "table"
+        },
+        {
+          "testid": "input-phone",
+          "meaning": "Phone number",
+          "source": "table"
+        },
+        {
+          "testid": "input-address",
+          "meaning": "Address",
+          "source": "table"
+        },
+        {
+          "testid": "input-emergency-name",
+          "meaning": "Emergency contact name",
+          "source": "table"
+        },
+        {
+          "testid": "input-emergency-phone",
+          "meaning": "Emergency contact phone",
+          "source": "table"
+        },
+        {
+          "testid": "form-error-summary",
+          "meaning": "- A summary banner",
+          "source": "text"
+        },
+        {
+          "testid": "btn-save-patient",
+          "meaning": "Save (Save changes",
+          "source": "text"
+        },
+        {
+          "testid": "btn-cancel",
+          "meaning": "- Cancel",
+          "source": "text"
+        },
+        {
+          "testid": "confirm-discard",
+          "meaning": "Discard this patient? or Discard changes?",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-11",
+      "name": "Delete patient dialog",
+      "locators": [
+        {
+          "testid": "dialog-delete-patient",
+          "meaning": "Dialog root of Delete patient dialog",
+          "source": "text"
+        },
+        {
+          "testid": "btn-cancel-delete",
+          "meaning": "Cancel",
+          "source": "text"
+        },
+        {
+          "testid": "btn-confirm-delete",
+          "meaning": "red Delete",
+          "source": "text"
+        },
+        {
+          "testid": "delete-blocked-message",
+          "meaning": "N upcoming appointments. Cancel them first.",
+          "source": "text"
+        },
+        {
+          "testid": "link-view-appointments",
+          "meaning": "View appointments",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-12",
+      "name": "Doctor directory",
+      "locators": [
+        {
+          "testid": "page-doctors",
+          "meaning": "Page root of Doctor directory",
+          "source": "text"
+        },
+        {
+          "testid": "input-doctor-search",
+          "meaning": "Search",
+          "source": "table"
+        },
+        {
+          "testid": "filter-seniority",
+          "meaning": "Seniority filter",
+          "source": "table"
+        },
+        {
+          "testid": "sort-doctors",
+          "meaning": "Sort",
+          "source": "table"
+        },
+        {
+          "testid": "toggle-show-inactive",
+          "meaning": "Show inactive",
+          "source": "table"
+        },
+        {
+          "testid": "doctors-count",
+          "meaning": "Count",
+          "source": "table"
+        },
+        {
+          "testid": "doctors-table",
+          "meaning": "Table",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-row-<id>",
+          "meaning": "Row",
+          "source": "table"
+        },
+        {
+          "testid": "link-doctor-schedule",
+          "meaning": "Name",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-status",
+          "meaning": "Status",
+          "source": "table"
+        },
+        {
+          "testid": "btn-view-schedule",
+          "meaning": "View schedule",
+          "source": "table"
+        },
+        {
+          "testid": "doctors-empty",
+          "meaning": "Empty state",
+          "source": "table"
+        },
+        {
+          "testid": "btn-clear-filters",
+          "meaning": "Empty state",
+          "source": "table"
+        },
+        {
+          "testid": "doctors-loading",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "doctors-error",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "btn-retry",
+          "meaning": "Loading / error",
+          "source": "table"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-13",
+      "name": "Doctor day schedule",
+      "locators": [
+        {
+          "testid": "page-doctor-schedule",
+          "meaning": "Page root of Doctor day schedule",
+          "source": "text"
+        },
+        {
+          "testid": "link-back-doctors",
+          "meaning": "Back link",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-profile",
+          "meaning": "Profile banner",
+          "source": "table"
+        },
+        {
+          "testid": "stat-booked",
+          "meaning": "Counters",
+          "source": "table"
+        },
+        {
+          "testid": "stat-free",
+          "meaning": "Counters",
+          "source": "table"
+        },
+        {
+          "testid": "stat-leave",
+          "meaning": "Counters",
+          "source": "table"
+        },
+        {
+          "testid": "btn-prev-day",
+          "meaning": "Previous / Next day",
+          "source": "table"
+        },
+        {
+          "testid": "btn-next-day",
+          "meaning": "Previous / Next day",
+          "source": "table"
+        },
+        {
+          "testid": "select-schedule-date",
+          "meaning": "Date",
+          "source": "table"
+        },
+        {
+          "testid": "calendar-popover",
+          "meaning": "same calendar as the Appointments page",
+          "source": "text"
+        },
+        {
+          "testid": "cal-day-<n>",
+          "meaning": "days",
+          "source": "text"
+        },
+        {
+          "testid": "btn-today",
+          "meaning": "Today",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-inactive-notice",
+          "meaning": "Inactive notice",
+          "source": "table"
+        },
+        {
+          "testid": "doctor-not-found",
+          "meaning": "Not found",
+          "source": "table"
+        },
+        {
+          "testid": "link-all-doctors",
+          "meaning": "Not found",
+          "source": "table"
+        },
+        {
+          "testid": "schedule-loading",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "schedule-error",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "btn-retry",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "schedule-slots",
+          "meaning": "Slot list",
+          "source": "table"
+        },
+        {
+          "testid": "btn-book-slot",
+          "meaning": "Book",
+          "source": "table"
+        },
+        {
+          "testid": "btn-open-appointment",
+          "meaning": "Open",
+          "source": "table"
+        },
+        {
+          "testid": "schedule-closed",
+          "meaning": "Closed day",
+          "source": "table"
+        },
+        {
+          "testid": "leave-list",
+          "meaning": "Leave panel",
+          "source": "table"
+        },
+        {
+          "testid": "btn-add-leave",
+          "meaning": "Leave panel",
+          "source": "table"
+        },
+        {
+          "testid": "leave-item",
+          "meaning": "Leave item",
+          "source": "table"
+        },
+        {
+          "testid": "btn-edit-leave",
+          "meaning": "Leave item",
+          "source": "table"
+        },
+        {
+          "testid": "btn-remove-leave",
+          "meaning": "Leave item",
+          "source": "table"
+        },
+        {
+          "testid": "leave-empty",
+          "meaning": "No leave",
+          "source": "table"
+        },
+        {
+          "testid": "dialog-appointment-details",
+          "meaning": "Appointment details dialog",
+          "source": "text"
+        },
+        {
+          "testid": "details-patient",
+          "meaning": "<Doctor>. It shows the patient",
+          "source": "text"
+        },
+        {
+          "testid": "details-doctor",
+          "meaning": "the doctor",
+          "source": "text"
+        },
+        {
+          "testid": "details-time",
+          "meaning": "the time",
+          "source": "text"
+        },
+        {
+          "testid": "details-status",
+          "meaning": "the status badge",
+          "source": "text"
+        },
+        {
+          "testid": "flag-needs-update",
+          "meaning": "the red Needs update flag",
+          "source": "text"
+        },
+        {
+          "testid": "details-reason",
+          "meaning": "the visit reason",
+          "source": "text"
+        },
+        {
+          "testid": "details-action-<action>",
+          "meaning": "as buttons",
+          "source": "text"
+        },
+        {
+          "testid": "btn-details-close",
+          "meaning": "the slot flashes. Close",
+          "source": "text"
+        },
+        {
+          "testid": "details-loading",
+          "meaning": ". While loading",
+          "source": "text"
+        },
+        {
+          "testid": "details-error",
+          "meaning": "on a failed load",
+          "source": "text"
+        },
+        {
+          "testid": "btn-retry-details",
+          "meaning": "on a failed load",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-14",
+      "name": "Add leave dialog",
+      "locators": [
+        {
+          "testid": "dialog-add-leave",
+          "meaning": "Dialog root of Add leave dialog",
+          "source": "text"
+        },
+        {
+          "testid": "confirm-discard",
+          "meaning": "change it asks Discard this leave?",
+          "source": "text"
+        },
+        {
+          "testid": "btn-keep-editing",
+          "meaning": "Keep editing",
+          "source": "text"
+        },
+        {
+          "testid": "btn-discard",
+          "meaning": "Discard",
+          "source": "text"
+        },
+        {
+          "testid": "leave-type-full",
+          "meaning": "Leave type",
+          "source": "table"
+        },
+        {
+          "testid": "leave-type-part",
+          "meaning": "Leave type",
+          "source": "table"
+        },
+        {
+          "testid": "select-leave-start-date",
+          "meaning": "Start date",
+          "source": "table"
+        },
+        {
+          "testid": "select-leave-end-date",
+          "meaning": "End date",
+          "source": "table"
+        },
+        {
+          "testid": "select-leave-from",
+          "meaning": "From / To",
+          "source": "table"
+        },
+        {
+          "testid": "select-leave-to",
+          "meaning": "From / To",
+          "source": "table"
+        },
+        {
+          "testid": "leave-reason-personal",
+          "meaning": "Reason",
+          "source": "table"
+        },
+        {
+          "testid": "input-leave-note",
+          "meaning": "Note",
+          "source": "table"
+        },
+        {
+          "testid": "error-leave",
+          "meaning": "Error banner",
+          "source": "table"
+        },
+        {
+          "testid": "btn-leave-secondary",
+          "meaning": "Cancel / Back",
+          "source": "table"
+        },
+        {
+          "testid": "btn-leave-primary",
+          "meaning": "Save",
+          "source": "table"
+        },
+        {
+          "testid": "leave-affected",
+          "meaning": "Confirmation step",
+          "source": "text"
+        },
+        {
+          "testid": "affected-appointment",
+          "meaning": "a list of affected appointments",
+          "source": "text"
+        }
+      ]
+    },
+    {
+      "screen": "SCR-15",
+      "name": "Patient profile and visit history",
+      "locators": [
+        {
+          "testid": "page-patient-profile",
+          "meaning": "Page root of Patient profile and visit history",
+          "source": "text"
+        },
+        {
+          "testid": "link-back-patients",
+          "meaning": "Back link",
+          "source": "table"
+        },
+        {
+          "testid": "banner-patient-deleted",
+          "meaning": "Deleted banner",
+          "source": "table"
+        },
+        {
+          "testid": "patient-name",
+          "meaning": "Name",
+          "source": "table"
+        },
+        {
+          "testid": "patient-phone",
+          "meaning": "Phone, Address, Emergency contact",
+          "source": "table"
+        },
+        {
+          "testid": "patient-address",
+          "meaning": "Phone, Address, Emergency contact",
+          "source": "table"
+        },
+        {
+          "testid": "patient-emergency",
+          "meaning": "Phone, Address, Emergency contact",
+          "source": "table"
+        },
+        {
+          "testid": "btn-edit-patient",
+          "meaning": "Edit",
+          "source": "table"
+        },
+        {
+          "testid": "btn-delete-patient",
+          "meaning": "Delete",
+          "source": "table"
+        },
+        {
+          "testid": "dialog-delete-patient",
+          "meaning": "Blocked for Diya . Opens",
+          "source": "text"
+        },
+        {
+          "testid": "tile-total",
+          "meaning": "Summary tiles",
+          "source": "table"
+        },
+        {
+          "testid": "tile-completed",
+          "meaning": "Summary tiles",
+          "source": "table"
+        },
+        {
+          "testid": "tile-no-shows",
+          "meaning": "Summary tiles",
+          "source": "table"
+        },
+        {
+          "testid": "tile-cancelled",
+          "meaning": "Summary tiles",
+          "source": "table"
+        },
+        {
+          "testid": "visit-summary-text",
+          "meaning": "Summary sentence",
+          "source": "table"
+        },
+        {
+          "testid": "filter-visit-all",
+          "meaning": "Status filter",
+          "source": "table"
+        },
+        {
+          "testid": "visit-history-table",
+          "meaning": "Table",
+          "source": "table"
+        },
+        {
+          "testid": "visit-group-upcoming",
+          "meaning": "Group labels Upcoming",
+          "source": "text"
+        },
+        {
+          "testid": "visit-group-past",
+          "meaning": "then Past",
+          "source": "text"
+        },
+        {
+          "testid": "visit-needs-update",
+          "meaning": "a red Needs update flag",
+          "source": "text"
+        },
+        {
+          "testid": "visit-row",
+          "meaning": "Visit row",
+          "source": "table"
+        },
+        {
+          "testid": "visits-empty",
+          "meaning": "Empty states",
+          "source": "table"
+        },
+        {
+          "testid": "btn-book-appointment",
+          "meaning": "Empty states",
+          "source": "table"
+        },
+        {
+          "testid": "profile-loading",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "profile-error",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "btn-retry",
+          "meaning": "Loading / error",
+          "source": "table"
+        },
+        {
+          "testid": "patient-not-found",
+          "meaning": "Not found",
+          "source": "table"
+        },
+        {
+          "testid": "link-all-patients",
+          "meaning": "Not found",
+          "source": "table"
+        }
+      ]
+    }
+  ]
+}

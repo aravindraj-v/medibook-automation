@@ -1,0 +1,30 @@
+{
+  "name": "quorumqa-automation-medibook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MediBook Playwright framework and approved test scripts.",
+  "scripts": {
+    "run-spec": "node scripts/run-spec.ts",
+    "ci-report": "node scripts/ci-report.ts",
+    "locators": "node scripts/generate-locators.ts",
+    "locators:check": "node scripts/generate-locators.ts --check",
+    "pages:gen": "node scripts/generate-pages.ts",
+    "pages:check": "node scripts/generate-pages.ts --check",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "framework-hash": "node scripts/framework-hash.ts",
+    "framework-hash:check": "node scripts/framework-hash.ts --check",
+    "install-browser": "playwright install chromium",
+    "check": "npm run framework-hash:check && npm run typecheck && npm run lint && npm run locators:check && npm run pages:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

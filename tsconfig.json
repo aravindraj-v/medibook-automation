@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "playwright.config.ts",
+    "playwright.foundation.config.ts",
+    "scripts/**/*.ts",
+    "src/**/*.ts",
+    "specs/**/*.ts",
+    "tests-foundation/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".scratch",
+    "tests-foundation/conformance"
+  ]
+}
