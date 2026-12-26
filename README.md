@@ -28,6 +28,10 @@ clock). It needs repository **secrets** (names only here): `MEDIBOOK_BASE_URL`, 
 **variable** `MEDIBOOK_ALLOWED_HOST`. A pull request from a fork gets no secrets, so the workflow ends green with
 "skipped".
 
+QuorumQA and MediBook sleep when idle (free hosting), so the first run after a long quiet can take several minutes:
+the workflow waits for MediBook and wakes QuorumQA (each up to 3 minutes) and tries the report up to 4 times. If the
+report still did not arrive, press **Refresh from GitHub** on the script in QuorumQA, or re-run the failed jobs here.
+
 Because the repository is public, every log line is world-readable: the workflow masks the MediBook addresses,
 prints no host name, uploads no traces, screenshots or reports, and posts only a short scrubbed result to
 QuorumQA.

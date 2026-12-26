@@ -7,6 +7,10 @@
 // the failure kind, plus the commit, the pull request number, the workflow run address and the attempt.
 // It never sends a trace, a screenshot, an HTML report, a page body, or anything about the MediBook host.
 // It never fails the job: a report that cannot be sent is a message, not a red run.
+//
+// QuorumQA runs on a free service that sleeps when idle, so a report is tried up to 4 times, with pauses
+// of 15 s, 30 s and 60 s, but only for a failure that can pass: a network error or timeout, 429, 502 or
+// 503. A 400, 401, 403 or 413 is final (a retry cannot change it), and so is any other answer.
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,6 +86,55 @@ export function buildReport(raw: unknown, env: NodeJS.ProcessEnv = process.env):
   };
 }
 
+export const MAX_ATTEMPTS = 4;
+export const DEFAULT_PAUSES_MS = [15_000, 30_000, 60_000];
+const RETRY_STATUSES = new Set([429, 502, 503]);
+
+/** The pauses between attempts. CI_REPORT_PAUSES_MS ("0,0,0") lets a test skip the waiting; anything else is ignored. */
+export function pausesFrom(env: NodeJS.ProcessEnv = process.env): number[] {
+  const raw = (env.CI_REPORT_PAUSES_MS ?? "").trim();
+  if (!/^\d{1,5}(,\d{1,5}){0,2}$/.test(raw)) return DEFAULT_PAUSES_MS;
+  return raw.split(",").map((n) => Math.min(Number(n), 60_000));
+}
+
+export interface SendOptions {
+  /** One POST; resolves with the HTTP status, rejects on a network error or timeout. */
+  post: (body: string) => Promise<number>;
+  pausesMs?: number[];
+  /** Waits between attempts (a test passes a spy so it does not wait). */
+  pause?: (ms: number) => Promise<void>;
+  log?: (line: string) => void;
+}
+
+/** Send the report, retrying only what can pass. Resolves true when QuorumQA accepted it. Never throws. */
+export async function sendWithRetry(report: Report, opts: SendOptions): Promise<boolean> {
+  const pauses = opts.pausesMs ?? DEFAULT_PAUSES_MS;
+  // eslint-disable-next-line no-restricted-syntax -- the pause between report attempts, not a wait in a test
+  const pause = opts.pause ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  const log = opts.log ?? ((line: string) => console.log(line));
+  const body = JSON.stringify(report);
+  for (let n = 1; n <= MAX_ATTEMPTS; n++) {
+    let status: number | null = null; // null: no answer (network error or timeout)
+    try {
+      status = await opts.post(body);
+    } catch {
+      status = null;
+    }
+    if (status !== null && status >= 200 && status < 300) {
+      log(`ci-report: report attempt ${n} of ${MAX_ATTEMPTS}: sent`);
+      return true;
+    }
+    const canRetry = status === null || RETRY_STATUSES.has(status);
+    if (!canRetry || n === MAX_ATTEMPTS) {
+      log(`ci-report: report attempt ${n} of ${MAX_ATTEMPTS}: gave up`);
+      return false;
+    }
+    log(`ci-report: report attempt ${n} of ${MAX_ATTEMPTS}: will retry`);
+    await pause(pauses[Math.min(n - 1, pauses.length - 1)] ?? 0);
+  }
+  return false;
+}
+
 async function main(): Promise<void> {
   const fileArg = process.argv.slice(2).find((a) => a.startsWith("--file="));
   const file = fileArg ? resolve(fileArg.slice("--file=".length)) : join(root, "test-results", "run-result.json");
@@ -102,26 +155,26 @@ async function main(): Promise<void> {
     console.log("ci-report: the run produced no results; nothing was reported.");
     return;
   }
-  try {
-    const res = await fetch(`${base}/scripts/ci-results`, {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-ci-key": key },
-      body: JSON.stringify(report),
-      signal: AbortSignal.timeout(20_000),
-    });
-    console.log(`ci-report: ${report.results.length} result(s) sent; QuorumQA answered ${res.status}.`);
-  } catch {
-    console.log("ci-report: QuorumQA could not be reached; the results were not sent.");
-  }
+  await sendWithRetry(report, {
+    pausesMs: pausesFrom(),
+    post: async (body) => {
+      const res = await fetch(`${base}/scripts/ci-results`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-ci-key": key },
+        body,
+        signal: AbortSignal.timeout(20_000),
+      });
+      return res.status;
+    },
+  });
 }
 
 // Run only when started as a command, not when a test imports the functions.
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().then(
-    () => process.exit(0),
-    () => {
-      console.log("ci-report: the report failed; the job is not marked failed because of it.");
-      process.exit(0);
-    },
-  );
+  // No process.exit(): leaving while a connection is still closing crashes Node on Windows. The exit
+  // code is always 0; the process ends by itself once the last socket is closed.
+  process.exitCode = 0;
+  main().catch(() => {
+    console.log("ci-report: the report failed; the job is not marked failed because of it.");
+  });
 }

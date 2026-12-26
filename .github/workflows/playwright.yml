@@ -41,7 +41,7 @@ concurrency:
 jobs:
   playwright:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45 # 40 for the specs, plus up to 3 minutes to wake QuorumQA and about 2 for the report retries
     steps:
       - name: Mask the MediBook and QuorumQA addresses
         id: guard
@@ -135,6 +135,26 @@ jobs:
           done
           echo "MediBook did not become ready within 3 minutes."
           exit 1
+
+      - name: Wake QuorumQA (up to 3 minutes)
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          QUORUMQA_API_URL: ${{ secrets.QUORUMQA_API_URL }}
+        run: |
+          set -u
+          if [ -z "${QUORUMQA_API_URL:-}" ]; then
+            echo "QUORUMQA_API_URL is not set; results cannot be reported."
+            exit 0
+          fi
+          for attempt in $(seq 1 18); do
+            if curl --silent --fail --max-time 10 --output /dev/null "${QUORUMQA_API_URL%/}/health"; then
+              echo "QuorumQA is awake (attempt ${attempt})."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::QuorumQA did not answer; results will be retried at the end"
+          exit 0
 
       - name: Run the specs (one worker, no retries)
         if: steps.guard.outputs.skip != 'true'
